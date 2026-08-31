@@ -1,0 +1,17 @@
+name: Pipeline with Approval Gate
+
+on:
+  workflow_dispatch:
+
+jobs:
+  before-approval:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Step 1 done. Next step requires manual approval."
+
+  after-approval:
+    needs: before-approval
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: echo "Approved! Step 2 executed."
